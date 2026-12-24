@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical Victories Day</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fff;
+            font-family: 'Lato', sans-serif;
+            line-height: 2.6em;
+            color: black;
+        }
+
+        h1 {
+            font-size: 44px;
+            color: #0abfbf;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            padding: 0 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: normal;
+            color: #333;
+            text-align: center;
+            margin-top: 0;
+            padding: 0 15px;
+        }
+
+        /* ---------- Event text ---------- */
+        .event-text {
+            width: 90vw;
+            max-width: 1100px;
+            margin-top: 30px;
+        }
+
+        .event-text p {
+            font-size: 18px;
+            line-height: 1.9em;
+            color: #333;
+            text-align: justify;
+            margin: 0 0 1.2em;
+        }
+
+        /* ---------- The group picture (same container logic as .gallery) ---------- */
+        .group-picture {
+            width: 90vw;
+            max-width: 1100px;
+            margin-top: 20px;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio (height is 56.25% of width) */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.03);
+        }
+
+        .image-container .description {
+            position: absolute;
+            bottom: 10px;
+            left: 0%;
+            right: 0%;
+            background-color: #f2f2f2;
+            color: #0abfbf;
+            padding: 10px 10px;
+            font-size: 22px;
+            font-weight: normal;
+            border-radius: 5px;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            line-height: 1.5em;
+        }
+
+        .image-container:hover .description {
+            visibility: visible;
+            opacity: 1;
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        /* ---------- Impressions ---------- */
+        .impressions-title {
+            font-size: 30px;
+            color: #0abfbf;
+            text-align: center;
+            font-weight: bold;
+            margin: 60px 0 0;
+            padding: 0 15px;
+        }
+
+        .impressions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 90vw;
+            max-width: 1100px;
+            margin-top: 20px;
+        }
+
+        .impression {
+            background-color: #f2f2f2;
+            border-radius: 5px;
+            padding: 20px 25px;
+            margin: 0;
+        }
+
+        .impression p {
+            font-size: 18px;
+            line-height: 1.8em;
+            color: #333;
+            margin: 0 0 10px;
+        }
+
+        .impression .name {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+            color: #0abfbf;
+            line-height: 1.6em;
+        }
+
+        .impression .role {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6em;
+        }
+
+        /* ---------- Footnote ---------- */
+        .footnote {
+            margin-top: 50px;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            background-color: #f2f2f2;
+            font-weight: normal;
+            box-sizing: border-box;
+            line-height: 1.8em;
+        }
+
+        .footnote a {
+            color: #0abfbf;
+            text-decoration: none;
+        }
+
+        .footnote a:hover {
+            text-decoration: underline;
+        }
+
+        /* Media Queries for tablet and mobile */
+        @media (max-width: 1024px) {
+            .impressions {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .footnote {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .impressions {
+                grid-template-columns: repeat(1, 1fr);
+                gap: 15px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+
+            .impressions-title {
+                font-size: 26px;
+            }
+
+            .event-text p,
+            .impression p {
+                font-size: 16px;
+            }
+
+            .footnote {
+                font-size: 14px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .impressions {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-top: 10px;
+            }
+
+            h2 {
+                font-size: 14px;
+            }
+
+            .impressions-title {
+                font-size: 22px;
+            }
+
+            .footnote {
+                font-size: 12px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mathematical Victories Day</em></h1>
+    <h2><em>Group meeting of the Interdisciplinary Frontiers of Algebraic Geometry</em></h2>
+
+    <!-- 1. The text about the event -->
+    <div class="event-text">
+        <p>In November 2026, we held our sixth Mathematical Victories Day. The name is my own invention: it is my group's regular meeting, which began in August 2025. The premise is simple: every member speaks for about twenty minutes about their ongoing research and shares one mathematical victory, big or small, whether or not it is related to their work. Depending on the group's size, the meeting runs to roughly half a day of talks and victories, followed by a lunch or dinner together.</p>
+
+        <p>In academia, the achievements that carry us forward tend to slip away quietly, while the failures stay vivid: the rejected applications, the proofs that fell apart, the ideas that went nowhere. Mathematical Victories Day is an invitation to push back against that asymmetry. That, perhaps, is the deeper lesson of the event. Mathematics is built almost entirely out of small steps, yet we are trained to measure ourselves only by the peaks. If we never pause to acknowledge the steps, we risk forgetting that we traveled at all. Naming our victories, out loud and in company, is how the footprints become visible again.</p>
+
+        <p>That is why a victory here need not be grand. It can be finally understanding a technical definition, or fixing a stubborn proof. It can be a contribution to the mathematical community that enriched the contributor just as much, or a struggle, mental or technical, finally overcome. No victory needs justification here, and none is measured against another. In a time of bad news and constant pressure, it is worth remembering the good in what we do. And, in the end, it is also simply an excuse for the group to gather around a table, with tea and cookies!
+
+        <p>Why not start your own Mathematical Victories today? It asks for little more than a free afternoon and a willingness to be honest about what went well. If the idea spreads to other groups someday, that will count among our proudest victories!</p>
+    </div>
+
+    <!-- 2. The group picture -->
+    <div class="group-picture">
+        <div class="image-container">
+            <img src="img/group.jpg" alt="">
+            <span class="description">From left to right: Luca, Niharika, Angelo, Irem, Elke, Vincenzo, and Katherine after Mathematical Victories Vol.4</span>
+        </div>
+    </div>
+
+    <!-- 3. Impressions of the members who joined -->
+    <div class="impressions-title">Impressions</div>
+
+    <div class="impressions">
+
+        <div class="impression">
+            <p>&ldquo;The mathematical victories are more than a group meeting, because they put an emphasis on satisfaction with one's work. It is too easy in academia to get lost in deadlines and the pressure of publishing, and one tends to forget that what brought us here in the first place is a deep and shared passion for mathematics. I think this events are a great reminder that whatever is happening in a specific moment in time, it is worth it to slow down and to look for something, however small, that you can feel comfortable defining a "victory". And the beautiful thing is, the more victories you stop to contemplate the easier it gets to recognize the next one!&rdquo;</p>
+            <span class="name">Angelo El Saliby</span>
+        </div>
+
+        <div class="impression">
+            <p>&ldquo;As the newest member of the group, I found Mathematical Victories to be a wonderful opportunity to get to know my colleagues while celebrating our work. Progress in mathematics often requires many small steps and a great deal of trial and error, and as a result, successes can sometimes go unnoticed. This day gave us time to reflect on what we have achieved and appreciate the journey so far. I presented results on secant varieties of flag varieties from my master’s thesis, as well as the geometric approach we are currently exploring for the generalized Lotka-Volterra system. It was inspiring to see the breadth of ideas within our group and to be reminded that every contribution is an important piece in driving larger mathematical advances.&rdquo;</p>
+            <span class="name">Vincenzo Antonio Isoldi</span>           
+        </div>
+
+        <div class="impression">
+            <p>&ldquo;Even though you see most people every day, it's hard to keep track of what everyone is working on. The mathematical victories meeting is a great way to connect as a group every now and then. I really appreciate the input from others as well as the reminder to focus on what you've achieved recently, since that is often so easy to overlook. I talked about the recent developments on a project I am currently working on about the ML degree of three-way independence models.&rdquo;</p>
+            <span class="name">Elke Neuhaus</span>
+        </div>
+
+        <div class="impression">
+            <p>&ldquo;As a group, we have a math victories day every few months, to try and learn something about what the other members of our group are working on. It is a great way to interact with each others' maths and discover what other people in our own group are thinking about. It is also very useful as a place to come up with ideas to work on, or be given feedback about my own projects and the way that I am presenting them. In the most recent edition, I decided to speak about a combinatorial project that I am working on now, on the geometry of a subclass of characteristic imset polytopes. I was very grateful to receive questions and suggestions on my work, and to be able to do the same for other people. 
+&rdquo;</p>
+            <span class="name">Niharika Chakrabarty Paul</span>
+        </div>
+        
+        <div class="impression">
+            <p>&ldquo;My most recent math victory is a project I wrapped up just a few days ago with Lizzie Pratt and Bernd Sturmfels, titled Multigraded Hurwitz forms. The project was fast and intense, leaving us with a promising list of follow-up directions. I really like that the "math victories" meetings are informal and spontaneous. That atmosphere matters to me: it keeps things relaxed and makes it easier for everyone to share achievements—big or small—without turning them into performances. For that reason, I wouldn't add more structure; the format feels just right as it is. I'm looking forward to the next meeting!&rdquo;</p>
+            <span class="name">Luca Sodomaco</span>
+        </div>
+        
+        <div class="impression">
+            <p>&ldquo;Thank you so much for organizing the mathematical victories. As an early career mathematician, I am thankful for the opportunity to practice giving talks, listen to more experienced group members give talks, and support the group as a whole. I talked about the theorem that "chute move posets are lattices" and future directions.&rdquo;</p>
+            <span class="name">Katherine Tung</span>
+        </div>
+        
+        
+
+    </div>
+
+    <div class="footnote">
+        <a href="index.html">&larr; Back to homepage</a> &nbsp;|&nbsp; &copy; Please do not use the pictures on this website without my permission. 
+    </div>
+
+</body>
+</html>
+
